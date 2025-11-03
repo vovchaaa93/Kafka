@@ -1,0 +1,8 @@
+/Users/vladimir/OpenideProjects/order-processing-system/orders-service/src/main/java/com/example/orderservice/OrdersServiceApplication.java
+/Users/vladimir/OpenideProjects/order-processing-system/orders-service/src/main/java/com/example/orderservice/config/KafkaConfig.java
+/Users/vladimir/OpenideProjects/order-processing-system/orders-service/src/main/java/com/example/orderservice/controller/OrderController.java
+/Users/vladimir/OpenideProjects/order-processing-system/orders-service/src/main/java/com/example/orderservice/model/Order.java
+/Users/vladimir/OpenideProjects/order-processing-system/orders-service/src/main/java/com/example/orderservice/model/OrderEvent.java
+/Users/vladimir/OpenideProjects/order-processing-system/orders-service/src/main/java/com/example/orderservice/model/OrderStatus.java
+/Users/vladimir/OpenideProjects/order-processing-system/orders-service/src/main/java/com/example/orderservice/repository/OrderRepository.java
+/Users/vladimir/OpenideProjects/order-processing-system/orders-service/src/main/java/com/example/orderservice/service/OrderService.java

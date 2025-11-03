@@ -1,0 +1,5 @@
+/Users/vladimir/OpenideProjects/order-processing-system/shipping-service/src/main/java/com/example/shippingservice/ShippingServiceApplication.java
+/Users/vladimir/OpenideProjects/order-processing-system/shipping-service/src/main/java/com/example/shippingservice/config/KafkaConfig.java
+/Users/vladimir/OpenideProjects/order-processing-system/shipping-service/src/main/java/com/example/shippingservice/model/ShippingEvent.java
+/Users/vladimir/OpenideProjects/order-processing-system/shipping-service/src/main/java/com/example/shippingservice/model/ShippingStatus.java
+/Users/vladimir/OpenideProjects/order-processing-system/shipping-service/src/main/java/com/example/shippingservice/service/ShippingService.java

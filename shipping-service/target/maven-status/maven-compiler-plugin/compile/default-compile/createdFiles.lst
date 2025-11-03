@@ -1,0 +1,5 @@
+com/example/shippingservice/config/KafkaConfig.class
+com/example/shippingservice/model/ShippingStatus.class
+com/example/shippingservice/model/ShippingEvent.class
+com/example/shippingservice/service/ShippingService.class
+com/example/shippingservice/ShippingServiceApplication.class
