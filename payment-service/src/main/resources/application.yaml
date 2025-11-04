@@ -5,6 +5,11 @@ spring:
   application:
     name: payment-service
   kafka:
+    listener:
+      concurrency: 4
+    topics:
+      new-orders: new_orders
+      paid-orders: paid_orders
     bootstrap-servers: localhost:9092
     consumer:
       group-id: payment-group
@@ -12,15 +17,7 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: "*"
-        spring.json.value.default.type: com.example.paymentservice.event.OrderEvent
+        spring.json.value.default.type: com.example.paymentservice.model.Order
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-
-app:
-  kafka:
-    topics:
-      new-orders: new_orders
-      payed-orders: payed_orders
-    partitions: 4
-    concurrency: 4

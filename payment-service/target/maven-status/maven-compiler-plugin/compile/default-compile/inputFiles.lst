@@ -1,5 +1,4 @@
-/Users/vladimir/OpenideProjects/order-processing-system/payment-service/src/main/java/com/example/paymentservice/PaymentServiceApplication.java
-/Users/vladimir/OpenideProjects/order-processing-system/payment-service/src/main/java/com/example/paymentservice/config/KafkaConfig.java
-/Users/vladimir/OpenideProjects/order-processing-system/payment-service/src/main/java/com/example/paymentservice/model/PaymentEvent.java
-/Users/vladimir/OpenideProjects/order-processing-system/payment-service/src/main/java/com/example/paymentservice/model/PaymentStatus.java
 /Users/vladimir/OpenideProjects/order-processing-system/payment-service/src/main/java/com/example/paymentservice/service/PaymentService.java
+/Users/vladimir/OpenideProjects/order-processing-system/payment-service/src/main/java/com/example/paymentservice/PaymentServiceApplication.java
+/Users/vladimir/OpenideProjects/order-processing-system/payment-service/src/main/java/com/example/paymentservice/model/Order.java
+/Users/vladimir/OpenideProjects/order-processing-system/payment-service/src/main/java/com/example/paymentservice/model/OrderStatus.java

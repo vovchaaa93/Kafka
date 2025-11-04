@@ -1,5 +1,4 @@
-/Users/vladimir/OpenideProjects/order-processing-system/notifications-service/src/main/java/com/example/notificationsservice/NotificationsServiceApplication.java
-/Users/vladimir/OpenideProjects/order-processing-system/notifications-service/src/main/java/com/example/notificationsservice/config/KafkaConfig.java
-/Users/vladimir/OpenideProjects/order-processing-system/notifications-service/src/main/java/com/example/notificationsservice/model/ShippingEvent.java
-/Users/vladimir/OpenideProjects/order-processing-system/notifications-service/src/main/java/com/example/notificationsservice/model/ShippingStatus.java
 /Users/vladimir/OpenideProjects/order-processing-system/notifications-service/src/main/java/com/example/notificationsservice/service/NotificationService.java
+/Users/vladimir/OpenideProjects/order-processing-system/notifications-service/src/main/java/com/example/notificationsservice/NotificationsServiceApplication.java
+/Users/vladimir/OpenideProjects/order-processing-system/notifications-service/src/main/java/com/example/notificationsservice/model/Order.java
+/Users/vladimir/OpenideProjects/order-processing-system/notifications-service/src/main/java/com/example/notificationsservice/model/OrderStatus.java

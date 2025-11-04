@@ -1,8 +1,9 @@
 package com.example.notificationsservice.service;
 
-import com.example.shippingservice.model.ShippingEvent;
+import com.example.notificationsservice.model.Order;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
-import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.Payload;
@@ -11,42 +12,18 @@ import org.springframework.stereotype.Service;
 @Service
 public class NotificationService {
 
+    private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
+
     @KafkaListener(
-            topics = "${app.kafka.topics.sent-orders}",
+            topics = "${spring.kafka.topics.sent-orders}",
             groupId = "${spring.kafka.consumer.group-id}",
-            concurrency = "${app.kafka.concurrency}"
+            concurrency = "${spring.kafka.listener.concurrency}"
     )
     public void processShipping(
-            @Payload ShippingEvent shippingEvent,
-            @Header(KafkaHeaders.RECEIVED_KEY) String key,
-            @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
-            Acknowledgment acknowledgment) {
+            @Payload Order Order,
+            @Header(KafkaHeaders.RECEIVED_PARTITION) int partition){
 
-        String notification = createEmailContent(shippingEvent);
-        System.out.println(notification);
-        acknowledgment.acknowledge();
-    }
-
-    private String createEmailContent(ShippingEvent shippingEvent) {
-        return String.format("""
-            Уважаемый покупатель!
-            
-            Ваш заказ №%s был успешно отправлен!
-            
-            Информация о доставке:
-            • Трек номер: %s
-            • Адрес доставки: %s
-            • Дата отправки: %s
-            
-            Вы можете отслеживать статус доставки на нашем сайте.
-            
-            С уважением,
-            Команда интернет-магазина
-            """,
-                shippingEvent.getOrderNumber(),
-                shippingEvent.getTrackingNumber(),
-                shippingEvent.getShippingAddress(),
-                shippingEvent.getShippedDate()
-        );
+        log.info("Получено сообщение от sent-orders");
+        log.info("Имитация отправки сообщения на почту...");
     }
 }

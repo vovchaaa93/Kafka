@@ -1,12 +1,12 @@
 package com.example.shippingservice.service;
 
-import com.example.paymentservice.model.PaymentEvent;
-import com.example.shippingservice.model.ShippingEvent;
-import com.example.shippingservice.model.ShippingStatus;
+import com.example.shippingservice.model.Order;
+import com.example.shippingservice.model.OrderStatus;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.Payload;
@@ -15,38 +15,31 @@ import org.springframework.stereotype.Service;
 @Service
 public class ShippingService {
 
-    private final KafkaTemplate<String, ShippingEvent> kafkaTemplate;
+    private static final Logger log = LoggerFactory.getLogger(ShippingService.class);
+    private final KafkaTemplate<String, Order> kafkaTemplate;
 
-    @Value("${app.kafka.topics.sent-orders}")
+    @Value("${spring.kafka.topics.sent-orders}")
     private String sentOrdersTopic;
 
-    public ShippingService(KafkaTemplate<String, ShippingEvent> kafkaTemplate) {
+    public ShippingService(KafkaTemplate<String, Order> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 
     @KafkaListener(
-            topics = "${app.kafka.topics.payed-orders}",
+            topics = "${spring.kafka.topics.paid-orders}",
             groupId = "${spring.kafka.consumer.group-id}",
-            concurrency = "${app.kafka.concurrency}"
+            concurrency = "${spring.kafka.listener.concurrency}"
     )
-    public void processPayment(
-            @Payload PaymentEvent paymentEvent,
-            @Header(KafkaHeaders.RECEIVED_KEY) String key,
-            @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
-            Acknowledgment acknowledgment) {
-        ShippingEvent shippingEvent = createShippingEvent(paymentEvent);
-        kafkaTemplate.send(sentOrdersTopic, key, shippingEvent);
-        acknowledgment.acknowledge();
+    public void processOrder(
+            @Payload Order order,
+            @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {
+
+        log.info("Принято сообщение из топика: paid-orders");
+        log.info("Процес отгрузки...");
+        order.setOrderStatus(OrderStatus.SHIPPED);
+        log.info("Статус оплаты изменен на SHIPPED");
+        kafkaTemplate.send(sentOrdersTopic, order);
+        log.info("Сообщение отправлено в sent-orders");
     }
 
-    private ShippingEvent createShippingEvent(PaymentEvent paymentEvent) {
-        ShippingEvent shippingEvent = new ShippingEvent();
-        shippingEvent.setOrderNumber(paymentEvent.getOrderNumber());
-        shippingEvent.setCustomerId(paymentEvent.getCustomerId());
-        shippingEvent.setCustomerEmail(paymentEvent.getCustomerEmail());
-        shippingEvent.setTrackingNumber("TRACK-" + System.currentTimeMillis());
-        shippingEvent.setShippingAddress("123 Main St, City, Country");
-        shippingEvent.setStatus(ShippingStatus.SHIPPED);
-        return shippingEvent;
-    }
 }

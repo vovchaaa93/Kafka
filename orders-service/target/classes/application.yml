@@ -4,29 +4,20 @@ server:
 spring:
   application:
     name: orders-service
-  datasource:
-    url: jdbc:h2:mem:orderdb
-    driverClassName: org.h2.Driver
-    username: sa
-    password:
-  jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
-    hibernate:
-      ddl-auto: create-drop
-    show-sql: true
-  h2:
-    console:
-      enabled: true
   kafka:
     bootstrap-servers: localhost:9092
+    admin:
+      auto-create: true
+      properties:
+        spring.json.add.type.headers: false
+    topics:
+        new_orders: new_orders
+        num-partitions: 4
+        replication-factor: 1
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
         spring.json.add.type.headers: false
 
-app:
-  kafka:
-    topics:
-      new-orders: new_orders
-    partitions: 4
+

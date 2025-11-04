@@ -1,8 +1,6 @@
 com/example/orderservice/model/OrderStatus.class
 com/example/orderservice/model/Order.class
-com/example/orderservice/config/KafkaConfig.class
+com/example/orderservice/dto/CreateOrderDto.class
 com/example/orderservice/controller/OrderController.class
 com/example/orderservice/service/OrderService.class
-com/example/orderservice/repository/OrderRepository.class
 com/example/orderservice/OrdersServiceApplication.class
-com/example/orderservice/model/OrderEvent.class

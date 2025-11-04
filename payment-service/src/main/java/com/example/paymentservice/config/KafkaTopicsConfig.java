@@ -1,0 +1,24 @@
+package com.example.paymentservice.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.kafka.config.TopicBuilder;
+import org.springframework.kafka.core.KafkaAdmin;
+
+@Configuration
+public class KafkaTopicsConfig {
+
+    @Bean
+    public KafkaAdmin.NewTopics topics() {
+        return new KafkaAdmin.NewTopics(
+                TopicBuilder.name("new_orders")
+                        .partitions(4)
+                        .replicas(1)
+                        .build(),
+                TopicBuilder.name("paid_orders")
+                        .partitions(2)
+                        .replicas(1)
+                        .build()
+        );
+    }
+}

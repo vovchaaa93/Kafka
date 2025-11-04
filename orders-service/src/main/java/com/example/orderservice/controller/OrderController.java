@@ -1,7 +1,7 @@
 package com.example.orderservice.controller;
 
+import com.example.orderservice.dto.CreateOrderDto;
 import com.example.orderservice.model.Order;
-import com.example.orderservice.model.OrderStatus;
 import com.example.orderservice.service.OrderService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,16 +17,9 @@ public class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<Order> createOrder(@RequestBody Order order) {
-        Order createdOrder = orderService.createOrder(order);
+    public ResponseEntity<Order> createOrder(@RequestBody CreateOrderDto orderDto) {
+        Order createdOrder = orderService.createOrder(orderDto);
         return ResponseEntity.ok(createdOrder);
     }
 
-    @PutMapping("/{orderNumber}/status")
-    public ResponseEntity<Void> updateOrderStatus(
-            @PathVariable String orderNumber,
-            @RequestParam OrderStatus status) {
-        orderService.updateOrderStatus(orderNumber, status);
-        return ResponseEntity.ok().build();
-    }
 }

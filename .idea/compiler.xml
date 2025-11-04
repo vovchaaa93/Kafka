@@ -16,16 +16,21 @@
         <outputRelativeToContentRoot value="true" />
         <module name="orders-service" />
         <module name="payment-service" />
-        <module name="notifications-service" />
         <module name="shipping-service" />
+        <module name="notifications-service" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="order-processing-system" target="17" />
+      <module name="orders-service (1)" target="1.8" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="notifications-service" options="-parameters" />
       <module name="order-processing-system" options="" />
       <module name="orders-service" options="-parameters" />
+      <module name="orders-service (1)" options="-parameters" />
       <module name="payment-service" options="-parameters" />
       <module name="shipping-service" options="-parameters" />
     </option>

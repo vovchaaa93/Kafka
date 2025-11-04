@@ -1,5 +1,5 @@
 package com.example.orderservice.model;
 
 public enum OrderStatus {
-    PENDING, PAID, SHIPPED, DELIVERED, CANCELLED
+    NEW, PAID, SHIPPED, DELIVERED, CANCELLED
 }
